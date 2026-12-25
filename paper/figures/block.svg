@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="226" viewBox="0 0 500 113" role="img"><title>两条分支同时为门控和混合提供输入</title>
+<rect width="500" height="113" fill="white"/>
+<rect x="0" y="40" width="47" height="32" rx="3" fill="#132B41"/>
+<text x="23.5" y="59.4" font-size="9.6" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family="Arial,Microsoft YaHei,Noto Sans CJK SC,sans-serif">输入 X</text>
+<path d="M47 56 L60 56" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M60 20 L60 92" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M60 20 L75 20" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M71 18 L75 20" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M71 22 L75 20" fill="none" stroke="#50667A" stroke-width="1"/>
+<rect x="75" y="6" width="87" height="28" rx="3" fill="#E1F4F0"/>
+<text x="118.5" y="23.4" font-size="9.6" fill="#132B41" text-anchor="middle" font-weight="700" font-family="Arial,Microsoft YaHei,Noto Sans CJK SC,sans-serif">LSTM</text>
+<path d="M162 20 L177 20" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M173 18 L177 20" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M173 22 L177 20" fill="none" stroke="#50667A" stroke-width="1"/>
+<rect x="177" y="6" width="88" height="28" rx="3" fill="#E1F4F0"/>
+<text x="221" y="23.4" font-size="9.6" fill="#132B41" text-anchor="middle" font-weight="700" font-family="Arial,Microsoft YaHei,Noto Sans CJK SC,sans-serif">投影与归一化</text>
+<path d="M265 20 L376 20" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M372 18 L376 20" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M372 22 L376 20" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M278 20 L278 56" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M60 92 L75 92" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M71 90 L75 92" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M71 94 L75 92" fill="none" stroke="#50667A" stroke-width="1"/>
+<rect x="75" y="78" width="87" height="28" rx="3" fill="#E6EFFA"/>
+<text x="118.5" y="95.4" font-size="9.6" fill="#132B41" text-anchor="middle" font-weight="700" font-family="Arial,Microsoft YaHei,Noto Sans CJK SC,sans-serif">因果自注意力</text>
+<path d="M162 92 L177 92" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M173 90 L177 92" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M173 94 L177 92" fill="none" stroke="#50667A" stroke-width="1"/>
+<rect x="177" y="78" width="88" height="28" rx="3" fill="#E6EFFA"/>
+<text x="221" y="95.4" font-size="9.6" fill="#132B41" text-anchor="middle" font-weight="700" font-family="Arial,Microsoft YaHei,Noto Sans CJK SC,sans-serif">投影与归一化</text>
+<path d="M265 92 L376 92" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M372 90 L376 92" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M372 94 L376 92" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M278 92 L278 56" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M278 56 L293 56" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M289 54 L293 56" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M289 58 L293 56" fill="none" stroke="#50667A" stroke-width="1"/>
+<rect x="293" y="42" width="65" height="28" rx="3" fill="#FFE9DA"/>
+<text x="325.5" y="59.4" font-size="9.6" fill="#B65025" text-anchor="middle" font-weight="700" font-family="Arial,Microsoft YaHei,Noto Sans CJK SC,sans-serif">门控 Y</text>
+<text x="321" y="15" font-size="10" fill="#50667A" text-anchor="middle" font-weight="700" font-family="Arial,Microsoft YaHei,Noto Sans CJK SC,sans-serif">L</text>
+<text x="321" y="87" font-size="10" fill="#50667A" text-anchor="middle" font-weight="700" font-family="Arial,Microsoft YaHei,Noto Sans CJK SC,sans-serif">A</text>
+<path d="M358 56 L376 56" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M372 54 L376 56" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M372 58 L376 56" fill="none" stroke="#50667A" stroke-width="1"/>
+<rect x="376" y="6" width="51" height="100" rx="3" fill="#00766C"/>
+<text x="401.5" y="59.4" font-size="9.6" fill="#FFFFFF" text-anchor="middle" font-weight="700" font-family="Arial,Microsoft YaHei,Noto Sans CJK SC,sans-serif">混合 M</text>
+<path d="M427 56 L440 56" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M436 54 L440 56" fill="none" stroke="#50667A" stroke-width="1"/>
+<path d="M436 58 L440 56" fill="none" stroke="#50667A" stroke-width="1"/>
+<rect x="440" y="34" width="60" height="44" rx="3" fill="#EAF0F3"/>
+<text x="470" y="59.4" font-size="9.6" fill="#132B41" text-anchor="middle" font-weight="700" font-family="Arial,Microsoft YaHei,Noto Sans CJK SC,sans-serif">残差与 FFN</text>
+</svg>

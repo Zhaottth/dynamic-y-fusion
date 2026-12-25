@@ -1,9 +1,8 @@
 """下载实验所需的两个公开文本文件，并检查与原实验一致。已有文件不一致时不覆盖。"""
+import argparse
 from hashlib import sha256
 from pathlib import Path
 from urllib.request import urlopen
-
-from prepare_letters import prepare_letters
 
 DATA=Path(__file__).resolve().parent/"data"
 SOURCES={
@@ -16,9 +15,11 @@ SOURCES={
 }
 
 
-def main():
+def main(text_only=False):
     DATA.mkdir(exist_ok=True)
     for name,(url,digest) in SOURCES.items():
+        if text_only and name!="tinyshakespeare.txt":
+            continue
         file=DATA/name
         if file.exists():
             data=file.read_bytes()
@@ -31,10 +32,15 @@ def main():
             with file.open("xb") as handle:
                 handle.write(data)
         print("已核对",name)
+    if text_only:
+        return
     parts=("train_500","train_2000","train_8000","train_14000","validation","test")
     if not all((DATA/"letters"/(name+".csv")).is_file() for name in parts):
+        from prepare_letters import prepare_letters
         prepare_letters()
 
 
 if __name__=="__main__":
-    main()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--text-only",action="store_true",help="仅准备论文所用的 Tiny Shakespeare")
+    main(parser.parse_args().text_only)
