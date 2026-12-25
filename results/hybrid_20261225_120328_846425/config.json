@@ -1,0 +1,73 @@
+{
+  "seeds": [
+    42,
+    11,
+    22,
+    33
+  ],
+  "config": {
+    "width": 96,
+    "heads": 4,
+    "length": 64,
+    "vocab": 65
+  },
+  "variants": [
+    "half",
+    "static",
+    "dynamic",
+    "four"
+  ],
+  "batch": 64,
+  "shape": {
+    "width": 80,
+    "heads": 4,
+    "hidden": 80,
+    "ff": 208,
+    "layers": 2
+  },
+  "rates": [
+    0.002,
+    0.0005,
+    0.000125
+  ],
+  "patience": [
+    4,
+    4,
+    6
+  ],
+  "step_loss": 0.002,
+  "limit": 150,
+  "size": 1006724,
+  "windows": [
+    13942,
+    1742,
+    1742
+  ],
+  "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "dropout": 0.1,
+  "primary": "val_loss",
+  "primary_comparison": [
+    "dynamic",
+    "half",
+    "static",
+    "lstm",
+    "scale_drop"
+  ],
+  "temperature_bounds": [
+    0.25,
+    4.0
+  ],
+  "baselines": [
+    "plain_drop",
+    "scale_drop",
+    "a_drop",
+    "lstm",
+    "cell",
+    "group",
+    "whole"
+  ],
+  "prior": "duel_20261225_114941_429102"
+}

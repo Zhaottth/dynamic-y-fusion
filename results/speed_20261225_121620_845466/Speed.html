@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>混合模型推理速度</title><style>
+*{box-sizing:border-box}
+body{margin:0;color:#182f41;background:#edf2f6;font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1100px,100%);padding:24px 14px 60px;margin:auto}
+section,header{background:white;border-radius:16px;padding:clamp(16px,3vw,32px);margin-bottom:16px}
+header{background:#123545;color:white}header small{letter-spacing:0.10em;color:#9ee7ce}
+h1{font-size:clamp(24px,4vw,36px);margin:12px 0}h2{margin:0 0 10px;font-size:22px}
+h3{font-size:17px}p{margin:10px 0}.note{font-size:14px;color:#4a6678}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;font-size:15px;white-space:nowrap;border-bottom:1px solid #dee6ed;padding:9px 11px}
+th:first-child,td:first-child{text-align:left}th{background:#edf3f7;font-size:14px}
+tr:hover td{background:#f4f9fa}.key{font-weight:600;color:var(--ink);display:inline-block}
+.key:before{content:'';display:inline-block;background:var(--ink);margin-right:7px;height:9px;width:9px;border-radius:50%}
+.pos,a,summary{color:#006657}.neg{color:#ac4a27}details{margin:11px 0}
+summary{cursor:pointer;padding:6px 0}svg{display:block;min-width:600px;width:100%;height:auto}
+text{font-size:12px;fill:#486071}circle:hover{fill-opacity:1}
+.legend,nav{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:14px;margin:12px 0}
+code{font:15px Consolas,monospace}a{overflow-wrap:anywhere}
+@media print{body{background:white}section{break-inside:avoid}main{padding:0}}
+</style><main><header><small>NVIDIA GeForce RTX 5090 Laptop GPU　/　FP32　/　每次 64 个字符</small><h1>动态 Y 混合模型的推理速度</h1><p>复用 CUDA Graph 后，连续单条英文输入到返回前五个候选，耗时中位数从 1.442 毫秒降到 0.309 毫秒，加速 4.67 倍。</p></header><section><h2>单条文本从输入到返回结果</h2><p>包括字符编码、数据上传、完整前向、概率计算、候选排序和回传。不含程序启动、权重加载、建图与终端打印。建图是额外的一次性开销，不能计入每次节省的时间。</p>
+<div class="scroll"><table><thead><tr><th>模型</th><th>原耗时 μs</th><th>优化后 μs</th><th>加速倍数</th><th>优化后各轮范围 μs</th><th>建图 ms</th></tr></thead><tbody><tr><td>原版 Transformer</td><td>677.7</td><td>220.8</td><td>3.07×</td><td>215.6～259.1</td><td>9.1</td></tr><tr><td>原版 LSTM</td><td>633.5</td><td>397.8</td><td>1.59×</td><td>382.2～472.5</td><td>8.7</td></tr><tr><td>混合 · 各半</td><td>1,182.5</td><td>326.4</td><td>3.62×</td><td>289.5～361.5</td><td>15.8</td></tr><tr><td>混合 · 动态 Y</td><td>1,442.0</td><td>308.7</td><td>4.67×</td><td>294.6～351.6</td><td>19.1</td></tr><tr><td>混合 · 四组 Y</td><td>1,446.3</td><td>324.4</td><td>4.46×</td><td>316.2～397.7</td><td>22.9</td></tr></tbody></table></div>
+</section><section><h2>输入已在 GPU 上时</h2><p>测的是连续完整前向的每批均摊耗时。图回放也包括复制新输入和克隆结果，以免后一次调用改变上一次的输出。</p><h3>每批 1 条</h3>
+<div class="scroll"><table><thead><tr><th>模型</th><th>原耗时 μs</th><th>优化后 μs</th><th>加速倍数</th><th>优化后各轮范围 μs</th><th>建图 ms</th></tr></thead><tbody><tr><td>原版 Transformer</td><td>450.0</td><td>105.3</td><td>4.27×</td><td>101.6～120.6</td><td>9.1</td></tr><tr><td>原版 LSTM</td><td>443.9</td><td>280.0</td><td>1.59×</td><td>273.1～323.4</td><td>8.7</td></tr><tr><td>混合 · 各半</td><td>990.7</td><td>191.9</td><td>5.16×</td><td>185.1～212.4</td><td>15.8</td></tr><tr><td>混合 · 动态 Y</td><td>1,215.6</td><td>199.1</td><td>6.10×</td><td>197.7～206.7</td><td>19.1</td></tr><tr><td>混合 · 四组 Y</td><td>1,231.1</td><td>215.0</td><td>5.73×</td><td>201.4～240.1</td><td>22.9</td></tr></tbody></table></div>
+<h3>每批 64 条</h3>
+<div class="scroll"><table><thead><tr><th>模型</th><th>原耗时 μs</th><th>优化后 μs</th><th>加速倍数</th><th>优化后各轮范围 μs</th><th>建图 ms</th></tr></thead><tbody><tr><td>原版 Transformer</td><td>391.1</td><td>324.5</td><td>1.21×</td><td>313.2～337.4</td><td>27.0</td></tr><tr><td>原版 LSTM</td><td>514.7</td><td>354.3</td><td>1.45×</td><td>348.8～380.6</td><td>9.8</td></tr><tr><td>混合 · 各半</td><td>971.7</td><td>393.0</td><td>2.47×</td><td>373.0～402.4</td><td>13.8</td></tr><tr><td>混合 · 动态 Y</td><td>1,193.3</td><td>416.4</td><td>2.87×</td><td>398.9～428.9</td><td>18.1</td></tr><tr><td>混合 · 四组 Y</td><td>1,220.5</td><td>417.9</td><td>2.92×</td><td>402.6～437.8</td><td>18.5</td></tr></tbody></table></div>
+<p class="note">批量 64 列表中的时间是一整批的耗时。测试没有使用跨字符状态或键值缓存，每次都计算完整窗口。</p></section>
+<section><h2>复核与使用</h2><p>PyTorch 2.15.0+cu132，CUDA 13.2。每种配置先预热，交替执行顺序。每轮 64 次，共 7 轮，表中取各轮均摊耗时的中位数。建图耗时为单次记录，含准备缓冲区和预热。</p><p>每个版本使用上轮选出的一份原权重。两种批量下各检查 111,488 个测试位置，图回放与相同批量的普通 FP32 输出分数逐项相等。另对 11 种输入长度逐一比较 65 个候选概率，最大差值为 0。测试只验证同一设备和测试输入的结果。</p><p>解压推理包后执行 <code>python fast_hybrid.py --interactive</code>。输入长度第一次出现时普通执行，第二次录制，之后命中缓存才有上表收益。短输入按原长度计算，保留长度 64 和最近三种短长度。输入更长时只读取最后 64 个字符。仅 CPU 时回退到普通执行。</p><nav><a href="summary.csv">速度汇总</a><a href="timings.csv">每轮计时</a><a href="checks.csv">一致性检查</a><a href="config.json">环境与配置</a></nav></section></main></html>

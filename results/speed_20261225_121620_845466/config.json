@@ -1,0 +1,51 @@
+{
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "source": "hybrid_20261225_120328_846425",
+  "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "repeats": 7,
+  "calls": 64,
+  "weights": {
+    "plain_drop": {
+      "variant": "plain_drop",
+      "file": "plain_drop.f32",
+      "seed": 33,
+      "temperature": 1.1737266624099398,
+      "val_adjusted": 1.523241208868218,
+      "source": "duel_plain_drop_33_loss.f32"
+    },
+    "lstm": {
+      "variant": "lstm",
+      "file": "lstm.f32",
+      "seed": 42,
+      "temperature": 1.1084676729935792,
+      "val_adjusted": 1.5011777246743403,
+      "source": "duel_lstm_42_loss.f32"
+    },
+    "dynamic": {
+      "variant": "dynamic",
+      "file": "dynamic.f32",
+      "seed": 42,
+      "temperature": 1.1883823340398088,
+      "val_adjusted": 1.4844227640953944,
+      "source": "hybrid_dynamic_42_loss.f32"
+    },
+    "half": {
+      "variant": "half",
+      "file": "half.f32",
+      "seed": 11,
+      "temperature": 1.1704758403537627,
+      "val_adjusted": 1.4902216880901344,
+      "source": "hybrid_half_11_loss.f32"
+    },
+    "four": {
+      "variant": "four",
+      "file": "four.f32",
+      "seed": 42,
+      "temperature": 1.1769636610523369,
+      "val_adjusted": 1.4862374197271941,
+      "source": "hybrid_four_42_loss.f32"
+    }
+  }
+}

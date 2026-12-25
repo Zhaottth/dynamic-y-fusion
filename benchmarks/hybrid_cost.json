@@ -1,0 +1,115 @@
+{
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "calls": 256,
+  "repeat_count": 11,
+  "prefix": "To be, or not to be, that is the question. To be, or not to be, ",
+  "units": "us",
+  "seeds": {
+    "dynamic": 42,
+    "plain_drop": 33
+  },
+  "medians": {
+    "transformer": 101.060546875,
+    "full": 212.58984375,
+    "memory_branch": 113.823046875,
+    "attention_branch": 154.40625,
+    "gain": 201.214453125
+  },
+  "saved_us": {
+    "memory_branch": 93.6015625,
+    "attention_branch": 58.66874999999999,
+    "gain": 4.860156249999989
+  },
+  "rows": [
+    {
+      "repeat": 1,
+      "transformer": 100.037109375,
+      "full": 202.48828125,
+      "memory_branch": 108.88671875,
+      "attention_branch": 154.42578125,
+      "gain": 198.9984375
+    },
+    {
+      "repeat": 2,
+      "transformer": 100.705859375,
+      "gain": 181.216015625,
+      "attention_branch": 154.287890625,
+      "memory_branch": 109.26640625,
+      "full": 202.266015625
+    },
+    {
+      "repeat": 3,
+      "memory_branch": 113.823046875,
+      "attention_branch": 154.40625,
+      "gain": 180.54453125,
+      "transformer": 100.728125,
+      "full": 197.267578125
+    },
+    {
+      "repeat": 4,
+      "memory_branch": 125.97734375,
+      "full": 213.575,
+      "transformer": 114.498828125,
+      "gain": 201.214453125,
+      "attention_branch": 153.844140625
+    },
+    {
+      "repeat": 5,
+      "gain": 196.958984375,
+      "transformer": 101.060546875,
+      "full": 198.580859375,
+      "memory_branch": 116.736328125,
+      "attention_branch": 159.06640625
+    },
+    {
+      "repeat": 6,
+      "gain": 243.0859375,
+      "attention_branch": 154.291796875,
+      "memory_branch": 109.1796875,
+      "full": 247.94609375,
+      "transformer": 203.646875
+    },
+    {
+      "repeat": 7,
+      "full": 253.5390625,
+      "memory_branch": 149.909765625,
+      "attention_branch": 164.73046875,
+      "gain": 246.732421875,
+      "transformer": 101.128515625
+    },
+    {
+      "repeat": 8,
+      "full": 212.58984375,
+      "transformer": 114.45703125,
+      "gain": 180.576171875,
+      "attention_branch": 153.92109375,
+      "memory_branch": 109.611328125
+    },
+    {
+      "repeat": 9,
+      "attention_branch": 178.615625,
+      "gain": 339.087109375,
+      "transformer": 102.0796875,
+      "full": 307.66171875,
+      "memory_branch": 157.46484375
+    },
+    {
+      "repeat": 10,
+      "attention_branch": 215.27734375,
+      "memory_branch": 111.147265625,
+      "full": 197.58515625,
+      "transformer": 100.979296875,
+      "gain": 254.814453125
+    },
+    {
+      "repeat": 11,
+      "transformer": 100.480859375,
+      "full": 236.008984375,
+      "memory_branch": 130.47109375,
+      "attention_branch": 154.3203125,
+      "gain": 309.953515625
+    }
+  ]
+}

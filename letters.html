@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双权重实验 · 英文字母识别</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#182a43;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(940px,94%);margin:28px auto 50px}article,header{padding:clamp(18px,4vw,40px);border-radius:16px;margin-bottom:18px;background:white;border:1px solid #e1e7ec}
+header{background:#142c43;color:white;border:0}header p{color:#cedde6;max-width:680px}header b{color:#79e0c6;letter-spacing:2px;font-size:13px}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-1px;line-height:1.3;margin-top:12px}h2{font-size:23px;line-height:1.4}
+p{color:#485d70}p:last-child{margin-bottom:0}code{font:600 14px Consolas,monospace}a,.strong{color:#007364;font-weight:700}a{text-underline-offset:3px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}th,td{padding:8px 12px;text-align:right;border-bottom:1px solid #e6edf2}
+th:first-child,.desc{text-align:left}.desc{color:#495f75;font-size:14px}thead{background:#eaf0f4}tbody tr:hover{background:#f2f9f8}
+.sample thead th:nth-child(n+3){font-size:22px;color:#006858;background:#e3f6f0}
+.note,footer{font-size:14px;color:#546879;margin:16px 0 0}footer{padding:4px 12px}
+.eq{display:inline-block;color:#72ebc7;letter-spacing:1px;font:italic 22px Georgia,serif}span{color:#09796a}
+@media(max-width:600px){main{margin-top:10px}th,td{font-size:13px;padding:7px}h2{font-size:20px}p{font-size:15px}.sample th:first-child{position:sticky;left:0;background:#f6f8fa}footer{overflow-wrap:anywhere}}
+</style></head><body><main>
+<header><b>双权重实验　 / 　UCI LETTER RECOGNITION</b>
+<h1>用 16 个数字认出一个字母</h1>
+<p>每条样本描述一个大写字母的外框、像素分布和边缘。模型读入这 16 个数字，在 A 到 Z 中选出一个答案。文件中没有原始图片。</p>
+<div class="eq">z = w · y · x + b</div></header>
+<article><h2>先看 6 条训练样本</h2>
+<p>这里把表格转了个方向，<b>每一列是一条样本</b>。绿色字母是正确答案，下面的数字才会送进模型。所有特征都已缩放到 0～15。</p>
+<div class="scroll"><table class="sample"><thead><tr><th>特征名</th><th class="desc">含义</th><th>V</th><th>K</th><th>E</th><th>H</th><th>T</th><th>M</th></tr></thead><tbody><tr><th><code>xbox</code></th><td class="desc">外框水平位置</td><td>2</td><td>6</td><td>2</td><td>4</td><td>6</td><td>4</td></tr>
+<tr><th><code>ybox</code></th><td class="desc">外框垂直位置</td><td>2</td><td>9</td><td>0</td><td>5</td><td>9</td><td>8</td></tr>
+<tr><th><code>width</code></th><td class="desc">外框宽度</td><td>4</td><td>5</td><td>2</td><td>7</td><td>8</td><td>5</td></tr>
+<tr><th><code>height</code></th><td class="desc">外框高度</td><td>3</td><td>4</td><td>1</td><td>4</td><td>6</td><td>6</td></tr>
+<tr><th><code>onpix</code></th><td class="desc">点亮的像素数</td><td>2</td><td>2</td><td>1</td><td>4</td><td>6</td><td>5</td></tr>
+<tr><th><code>xbar</code></th><td class="desc">像素横坐标均值</td><td>7</td><td>6</td><td>5</td><td>8</td><td>6</td><td>7</td></tr>
+<tr><th><code>ybar</code></th><td class="desc">像素纵坐标均值</td><td>12</td><td>8</td><td>7</td><td>6</td><td>7</td><td>6</td></tr>
+<tr><th><code>x2bar</code></th><td class="desc">横向方差</td><td>2</td><td>3</td><td>5</td><td>3</td><td>7</td><td>6</td></tr>
+<tr><th><code>y2bar</code></th><td class="desc">纵向方差</td><td>2</td><td>6</td><td>8</td><td>6</td><td>7</td><td>5</td></tr>
+<tr><th><code>xybar</code></th><td class="desc">横纵坐标相关性</td><td>6</td><td>9</td><td>7</td><td>10</td><td>8</td><td>7</td></tr>
+<tr><th><code>x2ybar</code></th><td class="desc">横向平方与纵向的混合矩</td><td>11</td><td>9</td><td>6</td><td>5</td><td>10</td><td>7</td></tr>
+<tr><th><code>xy2bar</code></th><td class="desc">横向与纵向平方的混合矩</td><td>9</td><td>10</td><td>12</td><td>8</td><td>8</td><td>10</td></tr>
+<tr><th><code>xedge</code></th><td class="desc">水平扫描边缘数</td><td>2</td><td>5</td><td>0</td><td>5</td><td>5</td><td>7</td></tr>
+<tr><th><code>xedgey</code></th><td class="desc">水平边缘数与纵坐标的相关性</td><td>11</td><td>10</td><td>8</td><td>7</td><td>7</td><td>5</td></tr>
+<tr><th><code>yedge</code></th><td class="desc">垂直扫描边缘数</td><td>0</td><td>3</td><td>7</td><td>4</td><td>7</td><td>2</td></tr>
+<tr><th><code>yedgex</code></th><td class="desc">垂直边缘数与横坐标的相关性</td><td>7</td><td>6</td><td>9</td><td>8</td><td>9</td><td>8</td></tr></tbody></table></div>
+<p class="note">取自 train_14000.csv 的前 6 行。比如第一条的外框宽度是 4、高度是 3，这两个数是缩放后的特征值。字母 V 只用于计算损失和判断对错。</p></article>
+<article><h2>换成更多训练数据，准确率怎样变化？</h2>
+<p>同一份 2,668 条测试题上，使用 14,000 条训练样本时，动态双权重答对 <b>2,456</b> 条，比普通网络多答对 <b>51</b> 条。</p>
+<div class="scroll"><table><thead><tr><th>训练条数</th><th>普通网络</th><th>动态双权重</th><th>差值（百分点）</th></tr></thead><tbody><tr><th>500</th><td>42.65%</td><td class="strong">44.42%</td><td>+1.76</td></tr>
+<tr><th>2,000</th><td>71.44%</td><td class="strong">74.59%</td><td>+3.15</td></tr>
+<tr><th>8,000</th><td>86.21%</td><td class="strong">88.01%</td><td>+1.80</td></tr>
+<tr><th>14,000</th><td>90.14%</td><td class="strong">92.05%</td><td>+1.91</td></tr></tbody></table></div>
+<p class="note">两层隐藏层，每层 64 个神经元，ReLU，Adam，学习率 0.001，每批 128 条。每组训练 20 轮，按验证损失选择模型。差值按未四舍五入的命中数计算。</p>
+<p class="note">随机种子为 42。动态版有 7,194 个参数，普通版有 6,938 个。每组只跑一次，数据越多，每轮更新次数也越多，不能据此判断哪一种结构普遍更好。</p></article>
+<article><h2>在电脑上试一次</h2>
+<p>双击项目里的 <code>run.cmd</code>，选 <b>4</b>。先输入 <b>500</b>，模型选 <b>5</b>，训练轮数直接回车。要看全量训练，把 500 换成 14000 即可。</p>
+<p>原表有 20,000 条。按 16 列输入去重后保留 18,668 条，其中 14,000 条用于训练，2,000 条用于验证，2,668 条用于测试。小训练集包含在大训练集中，四档不能相加。验证集和测试集始终独立。</p>
+</article>
+<footer>来源　Slate, D. (1991). <a href="https://doi.org/10.24432/C5ZP40">Letter Recognition · UCI</a>　/　<a href="https://github.com/stedy/Machine-Learning-with-R-datasets/blob/master/letterdata.csv">原始 CSV 镜像</a>　/　<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>本项目在原始 CSV 的基础上去重、调整标签列位置并重新分层划分数据。表格中的准确率来自本机训练。</footer>
+</main></body></html>
