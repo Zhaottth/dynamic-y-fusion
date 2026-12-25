@@ -3,7 +3,7 @@ message: "引用论文时请使用下列研究报告信息。"
 title: "Dynamic Y Fusion"
 authors:
   - name: "赵天豪（zhaotianhao）"
-version: "1.0.1"
+version: "1.0.0"
 date-released: 2026-12-25
 license: MIT
 repository-code: "https://github.com/Zhaottth/dynamic-y-fusion"
@@ -13,6 +13,6 @@ preferred-citation:
   authors:
     - name: "赵天豪（zhaotianhao）"
   year: 2026
-  version: "1.0.1"
+  version: "1.0.0"
   license: CC-BY-4.0
-  url: "https://github.com/Zhaottth/dynamic-y-fusion/tree/v1.0.1/paper"
+  url: "https://github.com/Zhaottth/dynamic-y-fusion/tree/v1.0.0/paper"

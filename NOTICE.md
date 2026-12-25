@@ -8,6 +8,6 @@
 
 ## 论文和图表署名示例
 
-赵天豪（zhaotianhao）（2026）．[动态门控如何影响字符预测？等参数量下 LSTM 与自注意力的融合实验](https://github.com/Zhaottth/dynamic-y-fusion/tree/v1.0.1/paper)．Dynamic Y Fusion，v1.0.1．[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+赵天豪（zhaotianhao）（2026）．[动态门控如何影响字符预测？等参数量下 LSTM 与自注意力的融合实验](https://github.com/Zhaottth/dynamic-y-fusion/tree/v1.0.0/paper)．Dynamic Y Fusion，v1.0.0．[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 
 如有修改，请补充具体改动。

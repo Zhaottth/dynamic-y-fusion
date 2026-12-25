@@ -44,7 +44,7 @@ def line(y, fill=GRID):
 
 def link(url, x, y, w, h):
     if url.startswith("../"):
-        url = URL + "/blob/v1.0.1/" + url[3:]
+        url = URL + "/blob/v1.0.0/" + url[3:]
     c.linkURL(url, (x, y-2, x+w, y+h), relative=1, thickness=0)
 
 
@@ -135,7 +135,7 @@ def header(i):
     line(44)
     text(L, 27, "github.com/Zhaottth/dynamic-y-fusion", 8.4, "Y", TEAL)
     link(URL, L, 27, 174, 9)
-    text(R, 27, f"CC BY 4.0      /      v1.0.1             {i}   /   6", 8.3, "Y", MUTED, "right")
+    text(R, 27, f"CC BY 4.0      /      v1.0.0             {i}   /   6", 8.3, "Y", MUTED, "right")
 
 
 def render(i, page):

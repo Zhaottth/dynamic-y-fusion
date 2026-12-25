@@ -2,7 +2,7 @@
 
 **[动态门控如何影响字符预测？等参数量下 LSTM 与自注意力的融合实验](paper/README.md)**
 
-[论文 PDF](output/pdf/dynamic-y-fusion.pdf) · [模型下载](https://github.com/Zhaottth/dynamic-y-fusion/releases/tag/v1.0.1) · [历史实验](https://github.com/Zhaottth/dynamic-y-fusion/releases/tag/v1.0.0) · [复现脚本](verify_paper.py) · [引用](CITATION.cff) · [许可说明](NOTICE.md)
+[论文 PDF](output/pdf/dynamic-y-fusion.pdf) · [模型与历史实验下载](https://github.com/Zhaottth/dynamic-y-fusion/releases/tag/v1.0.0) · [复现脚本](verify_paper.py) · [引用](CITATION.cff) · [许可说明](NOTICE.md)
 
 这个项目研究一个问题。当模型读取不同前文时，让它自己决定使用多少循环记忆、多少注意力信息，能否更准确地预测下一个字符？
 

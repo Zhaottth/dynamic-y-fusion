@@ -1,6 +1,6 @@
 # 动态门控如何影响字符预测？等参数量下 LSTM 与自注意力的融合实验
 
-赵天豪（zhaotianhao）　·　Dynamic Y Fusion　·　研究报告 v1.0.1　·　2026 年 12 月 25 日
+赵天豪（zhaotianhao）　·　Dynamic Y Fusion　·　研究报告 v1.0.0　·　2026 年 12 月 25 日
 
 [下载 PDF](../output/pdf/dynamic-y-fusion.pdf) · [代码与权重](https://github.com/Zhaottth/dynamic-y-fusion) · [逐次成绩](../results/hybrid_20261225_120328_846425/scores.csv) · [引用与许可](../NOTICE.md)
 
