@@ -1,6 +1,6 @@
 # 动态门控如何影响字符预测？等参数量下 LSTM 与自注意力的融合实验
 
-Zhaottth　·　Dynamic Y Fusion　·　研究报告 v1.0.0　·　2026 年 12 月 25 日
+赵天豪（zhaotianhao）　·　Dynamic Y Fusion　·　研究报告 v1.0.1　·　2026 年 12 月 25 日
 
 [下载 PDF](../output/pdf/dynamic-y-fusion.pdf) · [代码与权重](https://github.com/Zhaottth/dynamic-y-fusion) · [逐次成绩](../results/hybrid_20261225_120328_846425/scores.csv) · [引用与许可](../NOTICE.md)
 
@@ -186,4 +186,4 @@ Transformer 基线为两层后置归一化结构，宽度 96、四头、前馈�
 
 [6] Guo, C. et al. (2017). [On Calibration of Modern Neural Networks](https://proceedings.mlr.press/v70/guo17a.html). ICML, PMLR 70, 1321–1330.
 
-> 本文及原创图表由 Zhaottth 以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可发布。代码与权重采用 [MIT 许可](../LICENSE)。
+> 本文及原创图表由 赵天豪（zhaotianhao） 以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可发布。代码与权重采用 [MIT 许可](../LICENSE)。

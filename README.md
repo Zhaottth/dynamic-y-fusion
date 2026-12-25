@@ -2,7 +2,7 @@
 
 **[动态门控如何影响字符预测？等参数量下 LSTM 与自注意力的融合实验](paper/README.md)**
 
-[论文 PDF](output/pdf/dynamic-y-fusion.pdf) · [模型与历史实验下载](https://github.com/Zhaottth/dynamic-y-fusion/releases/tag/v1.0.0) · [复现脚本](verify_paper.py) · [引用](CITATION.cff) · [许可说明](NOTICE.md)
+[论文 PDF](output/pdf/dynamic-y-fusion.pdf) · [模型下载](https://github.com/Zhaottth/dynamic-y-fusion/releases/tag/v1.0.1) · [历史实验](https://github.com/Zhaottth/dynamic-y-fusion/releases/tag/v1.0.0) · [复现脚本](verify_paper.py) · [引用](CITATION.cff) · [许可说明](NOTICE.md)
 
 这个项目研究一个问题。当模型读取不同前文时，让它自己决定使用多少循环记忆、多少注意力信息，能否更准确地预测下一个字符？
 
@@ -97,6 +97,6 @@ python profile_hybrid_cost.py
 
 ## 引用与许可
 
-研究报告以 GitHub 账号 **Zhaottth** 署名。[排版说明](paper/BUILD.md) 提供 PDF 和 SVG 的生成方式。[实验记录](EXPERIMENTS.md) 保留了从单神经元增益到动态门控的探索过程。
+研究报告作者为 **赵天豪（zhaotianhao）**。[排版说明](paper/BUILD.md) 提供 PDF 和 SVG 的生成方式。[实验记录](EXPERIMENTS.md) 保留了从单神经元增益到动态门控的探索过程。
 
 原创代码与模型权重采用 [MIT](LICENSE)。论文、原创图表及实验报告采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，允许署名商用和改编。第三方资料保留原许可。详见 [许可范围与署名示例](NOTICE.md)。

@@ -18,6 +18,8 @@ L = (W - 500) / 2
 R = W - L
 PAGES = (HERE / "README.md").read_text(encoding="utf8").strip().split("\n---\n")
 TITLE = PAGES[0].splitlines()[0].removeprefix("# ")
+BYLINE = PAGES[0].splitlines()[2]
+AUTHOR = BYLINE.split('　·　', 1)[0]
 TOPICS = ["摘要与研究问题", "模型结构", "实验设计与结果", "配对分析", "上下文与成本", "讨论与参考文献"]
 FONT_DIR = Path(os.getenv("WINDIR", "C:/Windows")) / "Fonts"
 for name, key, filename in (("Y", "DY_FONT", "msyh.ttc"), ("YB", "DY_BOLD", "msyhbd.ttc")):
@@ -42,7 +44,7 @@ def line(y, fill=GRID):
 
 def link(url, x, y, w, h):
     if url.startswith("../"):
-        url = URL + "/blob/v1.0.0/" + url[3:]
+        url = URL + "/blob/v1.0.1/" + url[3:]
     c.linkURL(url, (x, y-2, x+w, y+h), relative=1, thickness=0)
 
 
@@ -133,7 +135,7 @@ def header(i):
     line(44)
     text(L, 27, "github.com/Zhaottth/dynamic-y-fusion", 8.4, "Y", TEAL)
     link(URL, L, 27, 174, 9)
-    text(R, 27, f"CC BY 4.0      /      v1.0.0             {i}   /   6", 8.3, "Y", MUTED, "right")
+    text(R, 27, f"CC BY 4.0      /      v1.0.1             {i}   /   6", 8.3, "Y", MUTED, "right")
 
 
 def render(i, page):
@@ -148,7 +150,7 @@ def render(i, page):
             text(L, y-27, main+"？", 26, "YB")
             text(L, y-55, sub, 17, "YB", TEAL)
             y -= 78
-        elif item.startswith("Zhaottth"):
+        elif item == BYLINE:
             text(L, y-8, item, 9.5, "Y", MUTED)
             y -= 27
         elif item.startswith("[下载"):
@@ -194,7 +196,7 @@ if __name__ == "__main__":
     OUT.parent.mkdir(exist_ok=True, parents=True)
     c = Canvas(str(OUT), pagesize=A4, invariant=1, pageCompression=1)
     c.setTitle(TITLE)
-    c.setAuthor("Zhaottth")
+    c.setAuthor(AUTHOR)
     c.setSubject("Dynamic Y Fusion | Tiny Shakespeare | CC BY 4.0")
     ends = [render(i, part) for i, part in enumerate(PAGES, 1)]
     c.save()

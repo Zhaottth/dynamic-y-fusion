@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "引用论文时请使用下列研究报告信息。"
 title: "Dynamic Y Fusion"
 authors:
-  - name: "Zhaottth"
-version: "1.0.0"
+  - name: "赵天豪（zhaotianhao）"
+version: "1.0.1"
 date-released: 2026-12-25
 license: MIT
 repository-code: "https://github.com/Zhaottth/dynamic-y-fusion"
@@ -11,8 +11,8 @@ preferred-citation:
   type: report
   title: "动态门控如何影响字符预测？等参数量下 LSTM 与自注意力的融合实验"
   authors:
-    - name: "Zhaottth"
+    - name: "赵天豪（zhaotianhao）"
   year: 2026
-  version: "1.0.0"
+  version: "1.0.1"
   license: CC-BY-4.0
-  url: "https://github.com/Zhaottth/dynamic-y-fusion/tree/v1.0.0/paper"
+  url: "https://github.com/Zhaottth/dynamic-y-fusion/tree/v1.0.1/paper"
